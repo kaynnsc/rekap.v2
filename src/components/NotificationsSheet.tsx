@@ -97,7 +97,7 @@ export const NotificationsSheet: React.FC<NotificationsSheetProps> = ({ open, on
                   marginTop: 2,
                 }}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={fg} strokeWidth="2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: fg }} strokeWidth="2">
                   <path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z" strokeLinecap="round" strokeLinejoin="round" />
                   {n.status === 'expired' ? (
                     <path d="M9.5 9.5l5 5M14.5 9.5l-5 5" strokeLinecap="round" />

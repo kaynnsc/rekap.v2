@@ -4,6 +4,7 @@ import { Order, OrderStatus } from '../types';
 import { formatRupiah } from '../utils';
 import { colors } from '../styleTokens';
 import StatCard from './StatCard';
+import { useChartColors } from '../theme';
 import { SectionLabel } from './shared';
 
 interface DashboardStatsProps {
@@ -15,6 +16,7 @@ interface DashboardStatsProps {
 }
 
 export const DashboardStats: React.FC<DashboardStatsProps> = ({ orders, today, soonCount, expiredCount, onGoToOrders }) => {
+  const cc = useChartColors();
   const keuntungan = orders.reduce((sum, o) => sum + (o.hargaJual - o.hargaBeli), 0);
 
   const chartData = useMemo(() => {
@@ -40,18 +42,18 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({ orders, today, s
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
         <StatCard
           icon={
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.blue} strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.blue }} strokeWidth="2">
               <path d="M5 8h14l-1 12H6L5 8Z" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M9 8V6a3 3 0 0 1 6 0v2" strokeLinecap="round" />
             </svg>
           }
-          iconBg="#E6F0FD"
+          iconBg={colors.blueBg}
           label="Orders"
           value={orders.length}
         />
         <StatCard
           icon={
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.green} strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.green }} strokeWidth="2">
               <rect x="3" y="7" width="18" height="12" rx="2" />
               <path d="M3 10h18M7 15h2" strokeLinecap="round" />
             </svg>
@@ -62,10 +64,10 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({ orders, today, s
         />
         <StatCard
           icon={
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.orange} strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.orange }} strokeWidth="2">
               <path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M12 8v4" strokeLinecap="round" />
-              <circle cx="12" cy="15.5" r="0.7" fill={colors.orange} stroke="none" />
+              <circle cx="12" cy="15.5" r="0.7" style={{ fill: colors.orange }} stroke="none" />
             </svg>
           }
           iconBg={colors.orangeBg}
@@ -75,7 +77,7 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({ orders, today, s
         />
         <StatCard
           icon={
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.red} strokeWidth="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.red }} strokeWidth="2">
               <path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z" strokeLinecap="round" strokeLinejoin="round" />
               <path d="M9.5 9.5l5 5M14.5 9.5l-5 5" strokeLinecap="round" />
             </svg>
@@ -94,14 +96,15 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({ orders, today, s
         <div style={{ width: '100%', height: 110 }}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
-              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: colors.subLabel }} />
+              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: cc.subLabel }} />
               <YAxis hide />
               <Tooltip
                 formatter={(value: number) => formatRupiah(value)}
-                labelStyle={{ color: colors.label, fontSize: 12 }}
-                contentStyle={{ borderRadius: 10, border: `1px solid ${colors.sep}`, fontSize: 12 }}
+                cursor={{ fill: cc.sep }}
+                labelStyle={{ color: cc.label, fontSize: 12 }}
+                contentStyle={{ borderRadius: 10, border: `1px solid ${cc.sep}`, fontSize: 12, background: cc.card, color: cc.label }}
               />
-              <Bar dataKey="keuntungan" fill={colors.blue} radius={[5, 5, 2, 2]} maxBarSize={22} />
+              <Bar dataKey="keuntungan" fill={cc.blue} radius={[5, 5, 2, 2]} maxBarSize={22} />
             </BarChart>
           </ResponsiveContainer>
         </div>

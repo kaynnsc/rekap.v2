@@ -30,7 +30,7 @@ export const NotAllowedScreen: React.FC<{ email: string; uid: string }> = ({ ema
           <div style={{ fontFamily: 'ui-monospace, Menlo, monospace', fontSize: 14, color: colors.label, marginTop: 4, wordBreak: 'break-all' }}>{uid}</div>
           <button
             onClick={async () => setCopied(await copyText(uid))}
-            style={{ marginTop: 10, background: '#EAF2FD', color: colors.blue, border: 'none', borderRadius: 10, padding: '8px 14px', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}
+            style={{ marginTop: 10, background: colors.blueBg, color: colors.blue, border: 'none', borderRadius: 10, padding: '8px 14px', fontSize: 14, fontWeight: 600, cursor: 'pointer' }}
           >
             {copied ? 'Tersalin' : 'Salin UID'}
           </button>

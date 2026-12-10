@@ -17,7 +17,7 @@ interface PickerSheetProps {
 }
 
 const CheckIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.blue} strokeWidth="2.4">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.blue }} strokeWidth="2.4">
     <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );

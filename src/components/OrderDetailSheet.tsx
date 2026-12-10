@@ -39,7 +39,7 @@ const Toggle: React.FC<{ on: boolean; onClick: () => void; label: string }> = ({
       borderRadius: 16,
       border: 'none',
       padding: 0,
-      background: on ? '#34C759' : '#E2E2E7',
+      background: on ? '#34C759' : colors.fill,
       position: 'relative',
       cursor: 'pointer',
       transition: 'background 0.2s',

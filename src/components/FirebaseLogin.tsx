@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { colors, fontStack } from '../styleTokens';
+import { colors, fontStack, titleFont } from '../styleTokens';
 import { authErrorText, sendResetLink, signIn } from '../auth';
+import { useTheme } from '../theme';
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
@@ -11,7 +12,7 @@ const inputStyle: React.CSSProperties = {
   borderRadius: 12,
   outline: 'none',
   fontFamily: fontStack,
-  background: '#fff',
+  background: colors.field,
   color: colors.label,
 };
 const labelStyle: React.CSSProperties = { display: 'block', fontSize: 13, fontWeight: 600, color: colors.subLabel, margin: '14px 2px 6px 2px' };
@@ -22,6 +23,7 @@ export const FirebaseLogin: React.FC = () => {
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
   const [busy, setBusy] = useState(false);
+  const theme = useTheme();
 
   async function submit() {
     setError('');
@@ -86,7 +88,7 @@ export const FirebaseLogin: React.FC = () => {
             <path d="M8 11V7a4 4 0 0 1 8 0v4" strokeLinecap="round" />
           </svg>
         </div>
-        <h1 style={{ textAlign: 'center', fontSize: 22, fontWeight: 700, margin: '0 0 4px 0', color: colors.label }}>Rekap</h1>
+        <h1 style={{ textAlign: 'center', fontFamily: titleFont, fontSize: 24, fontWeight: 600, margin: '0 0 4px 0', color: colors.label }}>Rekap</h1>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: colors.subLabel, margin: 0 }}>Masuk dengan akun admin kamu.</p>
 
         <label htmlFor="login-email" style={labelStyle}>Email</label>
@@ -137,6 +139,12 @@ export const FirebaseLogin: React.FC = () => {
           style={{ display: 'block', margin: '14px auto 0 auto', background: 'none', border: 'none', color: colors.blue, fontSize: 14, cursor: 'pointer' }}
         >
           Lupa password?
+        </button>
+        <button
+          onClick={theme.toggle}
+          style={{ display: 'block', margin: '6px auto 0 auto', background: 'none', border: 'none', color: colors.subLabel, fontSize: 13, cursor: 'pointer' }}
+        >
+          {theme.resolved === 'dark' ? 'Mode terang' : 'Mode gelap'}
         </button>
       </div>
     </div>

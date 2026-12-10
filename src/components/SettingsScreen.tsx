@@ -9,6 +9,13 @@ import FirstHandEditorSheet from './FirstHandEditorSheet';
 import DurationEditorSheet from './DurationEditorSheet';
 import PlanEditorSheet from './PlanEditorSheet';
 import { useConfirm } from './ConfirmDialog';
+import { ThemeMode, useTheme } from '../theme';
+
+const THEME_OPTIONS: { key: ThemeMode; label: string }[] = [
+  { key: 'system', label: 'Otomatis' },
+  { key: 'light', label: 'Terang' },
+  { key: 'dark', label: 'Gelap' },
+];
 import PasswordSheet from './PasswordSheet';
 
 type SheetKey = 'kode' | 'aplikasi' | 'plan' | 'durasi' | 'firsthand' | 'password' | null;
@@ -80,6 +87,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [exporting, setExporting] = useState(false);
   const confirm = useConfirm();
+  const theme = useTheme();
 
   async function handleExport() {
     setExporting(true);
@@ -153,6 +161,43 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             onClick={() => setOpenSheet('firsthand')}
             last
           />
+        </Group>
+
+        <SectionLabel>Tampilan</SectionLabel>
+        <Group>
+          <div style={{ padding: 10 }}>
+            <div role="radiogroup" aria-label="Tampilan" style={{ display: 'flex', background: colors.fill, borderRadius: 11, padding: 3, gap: 3 }}>
+              {THEME_OPTIONS.map((o) => {
+                const sel = theme.mode === o.key;
+                return (
+                  <button
+                    key={o.key}
+                    role="radio"
+                    aria-checked={sel}
+                    onClick={() => theme.setMode(o.key)}
+                    style={{
+                      flex: 1,
+                      border: 'none',
+                      borderRadius: 9,
+                      padding: '8px 4px',
+                      fontSize: 13.5,
+                      fontWeight: sel ? 600 : 500,
+                      fontFamily: 'inherit',
+                      cursor: 'pointer',
+                      color: colors.label,
+                      background: sel ? colors.segActive : 'transparent',
+                      boxShadow: sel ? '0 1px 4px rgba(0,0,0,0.14)' : 'none',
+                    }}
+                  >
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div style={{ fontSize: 12.5, color: colors.subLabel, margin: '8px 4px 2px 4px' }}>
+              Otomatis mengikuti pengaturan HP.
+            </div>
+          </div>
         </Group>
 
         <SectionLabel>Account</SectionLabel>

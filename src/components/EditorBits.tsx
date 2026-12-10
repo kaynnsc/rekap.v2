@@ -10,7 +10,7 @@ export const fieldStyle: React.CSSProperties = {
   fontSize: 14,
   outline: 'none',
   fontFamily: fontStack,
-  background: '#fff',
+  background: colors.field,
   color: colors.label,
 };
 
@@ -65,7 +65,7 @@ export const RemoveButton: React.FC<{ label: string; onClick: () => void }> = ({
       padding: 0,
     }}
   >
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={colors.red} strokeWidth="3">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.red }} strokeWidth="3">
       <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
     </svg>
   </button>
@@ -83,7 +83,7 @@ export const Chip: React.FC<{ label: string; onRemove: () => void }> = ({ label,
       display: 'inline-flex',
       alignItems: 'center',
       gap: 6,
-      background: '#fff',
+      background: colors.field,
       borderRadius: 20,
       padding: '5px 6px 5px 12px',
       fontSize: 13,
@@ -101,7 +101,7 @@ export const Chip: React.FC<{ label: string; onRemove: () => void }> = ({ label,
         height: 18,
         borderRadius: '50%',
         border: 'none',
-        background: '#D1D1D6',
+        background: colors.fill,
         color: colors.label,
         fontSize: 12,
         lineHeight: '18px',

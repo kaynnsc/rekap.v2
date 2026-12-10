@@ -89,7 +89,7 @@ export const ConfirmProvider: React.FC<{ children: React.ReactNode }> = ({ child
             style={{
               width: 280,
               maxWidth: '100%',
-              background: '#F7F7F9',
+              background: colors.elevated,
               borderRadius: 14,
               overflow: 'hidden',
               textAlign: 'center',

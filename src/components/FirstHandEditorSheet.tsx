@@ -68,7 +68,7 @@ export const FirstHandEditorSheet: React.FC<FirstHandEditorSheetProps> = ({ open
               <div style={{ fontSize: 15, fontWeight: 600, color: colors.label }}>{fh.name}</div>
               <RemoveButton label={`Hapus ${fh.name}`} onClick={() => removeFh(fh.name)} />
             </div>
-            <div style={{ background: '#fff', borderRadius: 10, marginTop: 10, overflow: 'hidden' }}>
+            <div style={{ background: colors.field, borderRadius: 10, marginTop: 10, overflow: 'hidden' }}>
               {fh.admins.length === 0 && (
                 <div style={{ padding: '10px 12px', fontSize: 13.5, color: colors.subLabel }}>Belum ada admin.</div>
               )}

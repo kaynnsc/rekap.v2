@@ -56,7 +56,7 @@ export const ListEditorSheet: React.FC<ListEditorSheetProps> = ({ open, title, i
                 width: 16,
                 height: 16,
                 borderRadius: '50%',
-                background: '#D1D1D6',
+                background: colors.fill,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

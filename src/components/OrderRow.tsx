@@ -145,7 +145,7 @@ export const OrderRow: React.FC<OrderRowProps> = ({ order, status, onOpen, onDel
           gap: 12,
           padding: '12px 14px',
           position: 'relative',
-          background: swiped ? 'rgba(250, 250, 252, 0.96)' : 'transparent',
+          background: swiped ? colors.elevated : 'transparent',
           transform: `translateX(${dragX}px)`,
           transition: dragging ? 'none' : 'transform 0.25s cubic-bezier(0.32, 0.72, 0, 1)',
           touchAction: 'pan-y',

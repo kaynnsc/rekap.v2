@@ -3,7 +3,7 @@ import { AppSettings, Order } from '../types';
 import { durationDaysFor, formatRupiah, genId, plansForApp } from '../utils';
 import { colors } from '../styleTokens';
 import { Group, SectionLabel, Switch } from './shared';
-import TopBar from './TopBar';
+import TopBar, { HeaderPill } from './TopBar';
 import PickerSheet from './PickerSheet';
 import DurationPickerSheet from './DurationPickerSheet';
 import { useConfirm } from './ConfirmDialog';
@@ -129,16 +129,9 @@ export const AddOrderScreen: React.FC<AddOrderScreenProps> = ({ settings, initia
     <div>
       <TopBar
         title={isEdit ? 'Edit Order' : 'New Order'}
-        leftSlot={
-          <span onClick={handleCancel} style={{ color: colors.blue, fontSize: 17, cursor: 'pointer' }}>
-            Cancel
-          </span>
-        }
-        rightSlot={
-          <span onClick={handleSave} style={{ color: colors.blue, fontSize: 17, fontWeight: 600, cursor: 'pointer' }}>
-            Save
-          </span>
-        }
+        themeToggle={false}
+        leftSlot={<HeaderPill label="Cancel" onClick={handleCancel} />}
+        rightSlot={<HeaderPill label="Save" onClick={handleSave} primary />}
       />
       <div style={{ padding: '0 18px 100px 18px' }}>
         <SectionLabel>Order</SectionLabel>

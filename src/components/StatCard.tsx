@@ -30,7 +30,7 @@ export const StatCard: React.FC<StatCardProps> = ({ icon, iconBg, label, value, 
         {icon}
       </div>
       {onClick && (
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={colors.subLabel} strokeWidth="2.4" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.subLabel }} strokeWidth="2.4" aria-hidden="true">
           <path d="M9 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}

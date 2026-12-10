@@ -38,13 +38,13 @@ export function contactUrl(contact: string): string | null {
 }
 
 export const CopyIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke={colors.blue} strokeWidth="2">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.blue }} strokeWidth="2">
     <rect x="9" y="9" width="12" height="12" rx="2" />
     <path d="M5 15V5a2 2 0 0 1 2-2h10" strokeLinecap="round" />
   </svg>
 );
 export const EyeIcon: React.FC<{ off?: boolean }> = ({ off }) => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.blue} strokeWidth="2">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.blue }} strokeWidth="2">
     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" strokeLinejoin="round" />
     <circle cx="12" cy="12" r="3" />
     {off && <path d="M4 4l16 16" strokeLinecap="round" />}
@@ -65,7 +65,7 @@ export const IconButton: React.FC<{ label: string; onClick: () => void; children
       height: 30,
       borderRadius: 8,
       border: 'none',
-      background: '#EAF2FD',
+      background: colors.blueBg,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',

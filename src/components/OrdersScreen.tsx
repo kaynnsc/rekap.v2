@@ -3,7 +3,7 @@ import { AppSettings, Order, OrderStatus } from '../types';
 import { formatRupiah, getOrderStatus, hasWarranty } from '../utils';
 import { colors } from '../styleTokens';
 import { EMPTY_EXTRA_FILTER, ExtraFilter, countExtraFilters } from '../filterTypes';
-import TopBar from './TopBar';
+import TopBar, { HeaderButton } from './TopBar';
 import OrderRow from './OrderRow';
 import FilterSheet from './FilterSheet';
 import PickerSheet from './PickerSheet';
@@ -11,21 +11,21 @@ import { SORT_OPTIONS, SortKey, sortLabel, sortOrders } from '../sortOrders';
 import { getCachedSort, loadSortPref, saveSortPref } from '../prefs';
 
 const SearchIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.subLabel} strokeWidth="2">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.subLabel }} strokeWidth="2">
     <circle cx="11" cy="11" r="7" />
     <path d="M21 21l-4.3-4.3" strokeLinecap="round" />
   </svg>
 );
 const SlidersIcon = () => (
-  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke={colors.label} strokeWidth="2">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
     <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
-    <circle cx="9" cy="6" r="2" fill={colors.bg} />
-    <circle cx="15" cy="12" r="2" fill={colors.bg} />
-    <circle cx="7" cy="18" r="2" fill={colors.bg} />
+    <circle cx="9" cy="6" r="2" style={{ fill: colors.bg }} />
+    <circle cx="15" cy="12" r="2" style={{ fill: colors.bg }} />
+    <circle cx="7" cy="18" r="2" style={{ fill: colors.bg }} />
   </svg>
 );
 const PlusIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={colors.blue} strokeWidth="2">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.blue }} strokeWidth="2">
     <path d="M12 5v14M5 12h14" strokeLinecap="round" />
   </svg>
 );
@@ -122,37 +122,15 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
     <div>
       <TopBar
         title="Orders"
+        leftSlot={
+          <HeaderButton label="Filter" onClick={() => setFilterOpen(true)} badge={filterCount}>
+            <SlidersIcon />
+          </HeaderButton>
+        }
         rightSlot={
-          <>
-            <div onClick={() => setFilterOpen(true)} style={{ position: 'relative', cursor: 'pointer', display: 'flex' }}>
-              <SlidersIcon />
-              {filterCount > 0 && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: -6,
-                    right: -8,
-                    background: colors.red,
-                    color: '#fff',
-                    fontSize: 10,
-                    fontWeight: 700,
-                    borderRadius: 10,
-                    minWidth: 15,
-                    height: 15,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '0 3px',
-                  }}
-                >
-                  {filterCount}
-                </span>
-              )}
-            </div>
-            <div onClick={onAddOrder} style={{ cursor: 'pointer', display: 'flex' }}>
-              <PlusIcon />
-            </div>
-          </>
+          <HeaderButton label="Tambah order" onClick={onAddOrder}>
+            <PlusIcon />
+          </HeaderButton>
         }
       >
         <div
@@ -167,7 +145,7 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
               bottom: 3,
               left: `calc(3px + ${Math.max(0, SEGMENTS.findIndex((s) => s.key === statusFilter))} * (100% - 6px) / ${SEGMENTS.length})`,
               width: `calc((100% - 6px) / ${SEGMENTS.length})`,
-              background: 'rgba(255, 255, 255, 0.92)',
+              background: colors.segActive,
               borderRadius: 9,
               boxShadow: 'inset 0 1px 0 rgba(255,255,255,1), 0 2px 8px rgba(30,45,90,0.14)',
               transition: 'left 0.32s cubic-bezier(0.32, 0.72, 0, 1)',
@@ -303,7 +281,7 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
                 flexShrink: 0,
               }}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={colors.blue} strokeWidth="2.2">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style={{ stroke: colors.blue }} strokeWidth="2.2">
                 <path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               {sortLabel(sortKey)}

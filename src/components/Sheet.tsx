@@ -100,7 +100,7 @@ export const Sheet: React.FC<SheetProps> = ({ open, onClose, children, backgroun
           onPointerCancel={onUp}
           style={{ padding: '10px 0 14px 0', margin: '0 -18px', touchAction: 'none', cursor: 'grab' }}
         >
-          <div style={{ width: 36, height: 5, background: 'rgba(60, 60, 67, 0.3)', borderRadius: 3, margin: '4px auto 0 auto' }} />
+          <div style={{ width: 36, height: 5, background: colors.handle, borderRadius: 3, margin: '4px auto 0 auto' }} />
         </div>
         {open ? children : lastChildren.current}
       </div>

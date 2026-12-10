@@ -55,9 +55,9 @@ export function statusLabel(status: OrderStatus): string {
 }
 
 export function statusColors(status: OrderStatus): { fg: string; bg: string } {
-  if (status === 'active') return { fg: '#1C8A3F', bg: '#E4F5E9' };
-  if (status === 'soon') return { fg: '#9A5800', bg: '#FFF1DC' };
-  return { fg: '#C13327', bg: '#FDE5E2' };
+  if (status === 'active') return { fg: 'var(--rk-green)', bg: 'var(--rk-green-bg)' };
+  if (status === 'soon') return { fg: 'var(--rk-orange)', bg: 'var(--rk-orange-bg)' };
+  return { fg: 'var(--rk-red)', bg: 'var(--rk-red-bg)' };
 }
 
 export function genId(): string {

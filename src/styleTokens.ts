@@ -1,23 +1,32 @@
-// Shared style tokens for the Rekap app — a light, iOS-flavored look:
-// system font stack, iOS blue accent, soft gray surfaces, grouped list rows.
+// Shared style tokens. Every color is a CSS variable defined in animations.css
+// for light and dark mode, so switching the theme recolors the whole app at once.
 export const colors = {
-  bg: '#F2F2F7',
-  card: '#FFFFFF',
-  label: '#1C1C1E',
-  subLabel: '#6B6B70',
-  sep: 'rgba(60,60,67,0.14)',
-  blue: '#0A72E8',
-  green: '#1C8A3F',
-  greenBg: '#E4F5E9',
-  orange: '#9A5800',
-  orangeBg: '#FFF1DC',
-  red: '#C13327',
-  redBg: '#FDE5E2',
-  purple: '#7A3FC4',
+  bg: 'var(--rk-bg)',
+  card: 'var(--rk-card)',
+  label: 'var(--rk-label)',
+  subLabel: 'var(--rk-sublabel)',
+  sep: 'var(--rk-sep)',
+  blue: 'var(--rk-blue)',
+  blueBg: 'var(--rk-blue-bg)',
+  green: 'var(--rk-green)',
+  greenBg: 'var(--rk-green-bg)',
+  orange: 'var(--rk-orange)',
+  orangeBg: 'var(--rk-orange-bg)',
+  red: 'var(--rk-red)',
+  redBg: 'var(--rk-red-bg)',
+  purple: 'var(--rk-purple)',
+  field: 'var(--rk-field)', // input and chip backgrounds
+  fill: 'var(--rk-fill)', // neutral tinted fills (segmented tracks, chip buttons)
+  segActive: 'var(--rk-seg-active)', // selected segment
+  elevated: 'var(--rk-elevated)',
+  handle: 'var(--rk-handle)',
 };
 
 export const fontStack =
   '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
+/** Header title face, same as the original Nota app. */
+export const titleFont = "'Fraunces', Georgia, 'Times New Roman', serif";
 
 export const avatarColors = ['#0A72E8', '#7A3FC4', '#C13327', '#1C8A3F', '#B5690A', '#0A95B0', '#C23B74'];
 

@@ -71,6 +71,7 @@ import type { User } from 'firebase/auth';
 import { firebaseEnabled } from './firebase';
 import { changeOwnPw, logOut } from './auth';
 import AuthGate from './components/AuthGate';
+import ThemeProvider from './theme';
 import NotAllowedScreen from './components/NotAllowedScreen';
 import ConfirmProvider, { useConfirm } from './components/ConfirmDialog';
 import LoginGate from './components/LoginGate';
@@ -361,9 +362,11 @@ const RekapApp: React.FC<{ user?: User | null }> = ({ user = null }) => {
 };
 
 export const App = () => (
+  <ThemeProvider>
   <ConfirmProvider>
     {firebaseEnabled ? <AuthGate>{(u) => <RekapApp key={u.uid} user={u} />}</AuthGate> : <RekapApp />}
   </ConfirmProvider>
+  </ThemeProvider>
 );
 
 export default App;

@@ -210,10 +210,10 @@ const RekapApp: React.FC<{ user?: User | null }> = ({ user = null }) => {
     }
   }
 
-  async function handleToggleDelivered(id: string, delivered: boolean) {
+  async function handleToggleWarranty(id: string, warranty: boolean) {
     const target = orders.find((o) => o.id === id);
     if (!target) return;
-    const updated = { ...target, delivered };
+    const updated = { ...target, warranty };
     setOrders((prev) => prev.map((o) => (o.id === id ? updated : o)));
     try {
       await saveOrder(updated);
@@ -266,7 +266,7 @@ const RekapApp: React.FC<{ user?: User | null }> = ({ user = null }) => {
 
   if (editingOrder) {
     return (
-      <div style={{ minHeight: '100vh', background: colors.bg, fontFamily: fontStack, maxWidth: 480, margin: '0 auto' }}>
+      <div className="rk-push" style={{ minHeight: '100vh', background: colors.bg, fontFamily: fontStack, maxWidth: 480, margin: '0 auto' }}>
         <AddOrderScreen
           key={editingOrder.id}
           settings={settings}
@@ -284,46 +284,48 @@ const RekapApp: React.FC<{ user?: User | null }> = ({ user = null }) => {
 
   return (
     <div style={{ minHeight: '100vh', background: colors.bg, fontFamily: fontStack, maxWidth: 480, margin: '0 auto' }}>
-      {activeTab === 'dashboard' && (
-        <Dashboard
-          orders={orders}
-          onOpenOrder={openOrderDetail}
-          onGoToOrders={(filter) => {
-            setStatusFilter(filter);
-            setActiveTab('orders');
-          }}
-          unreadNotifications={unreadNotifCount}
-          onOpenNotifications={openNotifications}
-          onOpenSettings={() => setActiveTab('settings')}
-        />
-      )}
-      {activeTab === 'orders' && (
-        <OrdersScreen
-          orders={orders}
-          settings={settings}
-          statusFilter={statusFilter}
-          onStatusFilterChange={setStatusFilter}
-          onOpenOrder={openOrderDetail}
-          onDeleteOrder={handleDeleteOrder}
-          onAddOrder={() => setActiveTab('add')}
-        />
-      )}
-      {activeTab === 'add' && (
-        <AddOrderScreen settings={settings} onCancel={() => setActiveTab('dashboard')} onSave={handleSaveOrder} />
-      )}
-      {activeTab === 'settings' && (
-        <SettingsScreen
-          orders={orders}
-          settings={settings}
-          onUpdateSettings={handleUpdateSettings}
-          onSetAdminPassword={handleSetAdminPassword}
-          account={user ? { email: user.email || '' } : null}
-          onSignOut={handleSignOut}
-          onChangeOwnPw={handleChangeOwnPw}
-          onImportOrders={handleImportOrders}
-          onToast={showToast}
-        />
-      )}
+      <div key={activeTab} className="rk-screen">
+        {activeTab === 'dashboard' && (
+          <Dashboard
+            orders={orders}
+            onOpenOrder={openOrderDetail}
+            onGoToOrders={(filter) => {
+              setStatusFilter(filter);
+              setActiveTab('orders');
+            }}
+            unreadNotifications={unreadNotifCount}
+            onOpenNotifications={openNotifications}
+            onOpenSettings={() => setActiveTab('settings')}
+          />
+        )}
+        {activeTab === 'orders' && (
+          <OrdersScreen
+            orders={orders}
+            settings={settings}
+            statusFilter={statusFilter}
+            onStatusFilterChange={setStatusFilter}
+            onOpenOrder={openOrderDetail}
+            onDeleteOrder={handleDeleteOrder}
+            onAddOrder={() => setActiveTab('add')}
+          />
+        )}
+        {activeTab === 'add' && (
+          <AddOrderScreen settings={settings} onCancel={() => setActiveTab('dashboard')} onSave={handleSaveOrder} />
+        )}
+        {activeTab === 'settings' && (
+          <SettingsScreen
+            orders={orders}
+            settings={settings}
+            onUpdateSettings={handleUpdateSettings}
+            onSetAdminPassword={handleSetAdminPassword}
+            account={user ? { email: user.email || '' } : null}
+            onSignOut={handleSignOut}
+            onChangeOwnPw={handleChangeOwnPw}
+            onImportOrders={handleImportOrders}
+            onToast={showToast}
+          />
+        )}
+      </div>
 
       <BottomNav active={activeTab} onChange={setActiveTab} showDashboardAlert={unreadNotifCount > 0} />
 
@@ -331,7 +333,7 @@ const RekapApp: React.FC<{ user?: User | null }> = ({ user = null }) => {
         order={selectedOrder}
         onClose={() => setSelectedOrderId(null)}
         onEdit={startEdit}
-        onToggleDelivered={handleToggleDelivered}
+        onToggleWarranty={handleToggleWarranty}
         onDelete={handleDeleteOrder}
         onToast={showToast}
       />

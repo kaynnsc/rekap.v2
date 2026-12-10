@@ -9,7 +9,7 @@ interface TopBarProps {
 }
 
 export const TopBar: React.FC<TopBarProps> = ({ title, leftSlot, rightSlot, children }) => (
-  <div style={{ padding: '14px 18px 10px 18px', background: colors.bg, flexShrink: 0 }}>
+  <div style={{ padding: '14px 18px 10px 18px', background: 'transparent', flexShrink: 0 }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 28 }}>
       <div>{leftSlot}</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>{rightSlot}</div>

@@ -44,66 +44,64 @@ const tabs: { key: TabKey; label: string; Icon: React.FC }[] = [
   { key: 'settings', label: 'Settings', Icon: SettingsIcon },
 ];
 
-export const BottomNav: React.FC<BottomNavProps> = ({ active, onChange, showDashboardAlert }) => {
-  return (
+/** Floating glass tab bar, iOS style. */
+export const BottomNav: React.FC<BottomNavProps> = ({ active, onChange, showDashboardAlert }) => (
+  <nav
+    style={{
+      position: 'fixed',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      zIndex: 40,
+      padding: '0 14px',
+      paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 10px)',
+      pointerEvents: 'none',
+    }}
+  >
     <div
-      style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        background: 'rgba(255,255,255,0.94)',
-        backdropFilter: 'blur(20px)',
-        borderTop: `1px solid ${colors.sep}`,
-        display: 'flex',
-        zIndex: 40,
-        paddingBottom: 'env(safe-area-inset-bottom, 6px)',
-      }}
+      className="rk-glass-bar"
+      style={{ display: 'flex', maxWidth: 452, margin: '0 auto', borderRadius: 32, padding: 5, pointerEvents: 'auto' }}
     >
-      <div style={{ display: 'flex', width: '100%', maxWidth: 480, margin: '0 auto' }}>
-        {tabs.map(({ key, label, Icon }) => {
-          const isActive = active === key;
-          return (
-            <button
-              key={key}
-              onClick={() => onChange(key)}
-              style={{
-                flex: 1,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 3,
-                padding: '8px 4px 6px 4px',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: isActive ? colors.blue : colors.subLabel,
-                fontSize: 10.5,
-                fontWeight: 500,
-                position: 'relative',
-              }}
-            >
+      {tabs.map(({ key, label, Icon }) => {
+        const isActive = active === key;
+        return (
+          <button
+            key={key}
+            onClick={() => onChange(key)}
+            aria-current={isActive ? 'page' : undefined}
+            style={{
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 2,
+              padding: '7px 4px 6px 4px',
+              border: 'none',
+              borderRadius: 26,
+              cursor: 'pointer',
+              background: isActive ? 'rgba(255, 255, 255, 0.72)' : 'transparent',
+              boxShadow: isActive ? 'inset 0 1px 0 rgba(255,255,255,0.95), 0 2px 10px rgba(30,45,90,0.12)' : 'none',
+              color: isActive ? colors.blue : colors.subLabel,
+              fontSize: 11,
+              fontWeight: isActive ? 600 : 500,
+              fontFamily: 'inherit',
+              position: 'relative',
+            }}
+          >
+            <span key={isActive ? 'on' : 'off'} className={isActive ? 'rk-bounce' : undefined} style={{ display: 'flex' }}>
               <Icon />
-              <span>{label}</span>
-              {key === 'dashboard' && showDashboardAlert && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: 4,
-                    right: '28%',
-                    width: 8,
-                    height: 8,
-                    borderRadius: '50%',
-                    background: colors.red,
-                  }}
-                />
-              )}
-            </button>
-          );
-        })}
-      </div>
+            </span>
+            <span>{label}</span>
+            {key === 'dashboard' && showDashboardAlert && (
+              <span
+                style={{ position: 'absolute', top: 6, right: '28%', width: 8, height: 8, borderRadius: '50%', background: colors.red }}
+              />
+            )}
+          </button>
+        );
+      })}
     </div>
-  );
-};
+  </nav>
+);
 
 export default BottomNav;

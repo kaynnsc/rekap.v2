@@ -1,0 +1,113 @@
+/* ---------- Liquid glass ---------- */
+/* Soft wallpaper behind everything, so the glass has something to blur. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 45% at 8% 0%, rgba(110, 165, 255, 0.50), transparent 70%),
+    radial-gradient(50% 40% at 100% 12%, rgba(196, 150, 255, 0.42), transparent 70%),
+    radial-gradient(60% 50% at 85% 100%, rgba(110, 215, 195, 0.40), transparent 70%),
+    radial-gradient(50% 40% at 0% 80%, rgba(255, 185, 160, 0.38), transparent 70%),
+    #EDF0F7;
+}
+/* Full-screen wrappers let the wallpaper show through. */
+#root > div:not([role]) { background: transparent !important; }
+
+.rk-glass {
+  background: rgba(255, 255, 255, 0.5) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.25),
+    0 10px 30px -12px rgba(30, 45, 90, 0.22);
+}
+.rk-glass-inner {
+  background: rgba(255, 255, 255, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 1px 3px rgba(30, 45, 90, 0.06);
+}
+.rk-glass-sheet {
+  background: rgba(244, 246, 251, 0.7) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  backdrop-filter: blur(34px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 -10px 40px rgba(20, 30, 60, 0.18);
+}
+.rk-glass-bar {
+  background: rgba(255, 255, 255, 0.55) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 34px -10px rgba(20, 30, 60, 0.3);
+}
+.rk-glass-dark {
+  background: rgba(28, 28, 34, 0.66) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+/* Phones without blur support, or with Reduce Transparency on, get solid surfaces. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rk-glass, .rk-glass-bar { background: rgba(255, 255, 255, 0.92) !important; }
+  .rk-glass-sheet { background: rgba(246, 247, 251, 0.97) !important; }
+  .rk-glass-dark { background: rgba(28, 28, 34, 0.95) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .rk-glass, .rk-glass-bar, .rk-glass-inner { background: rgba(255, 255, 255, 0.95) !important; }
+  .rk-glass-sheet { background: rgba(246, 247, 251, 0.98) !important; }
+  .rk-glass-dark { background: rgba(28, 28, 34, 0.96) !important; }
+}
+
+/* ---------- Motion: iOS-style easing, short, nothing loops ---------- */
+@keyframes rk-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rk-screen-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rk-push-in { from { opacity: 0.4; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes rk-row-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes rk-alert-in { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: scale(1); } }
+@keyframes rk-up-center { from { opacity: 0; transform: translate(-50%, 16px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes rk-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rk-bounce { 0% { transform: scale(1); } 40% { transform: scale(0.82); } 70% { transform: scale(1.08); } 100% { transform: scale(1); } }
+
+/* "backwards" fill only: once finished the element keeps no transform. */
+.rk-screen { animation: rk-screen-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.rk-push { animation: rk-push-in 0.38s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+.rk-rise { animation: rk-screen-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.rk-row, .rk-card { animation: rk-row-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.rk-row:nth-child(2), .rk-card:nth-child(2) { animation-delay: 0.035s; }
+.rk-row:nth-child(3), .rk-card:nth-child(3) { animation-delay: 0.070s; }
+.rk-row:nth-child(4), .rk-card:nth-child(4) { animation-delay: 0.105s; }
+.rk-row:nth-child(5), .rk-card:nth-child(5) { animation-delay: 0.140s; }
+.rk-row:nth-child(6), .rk-card:nth-child(6) { animation-delay: 0.175s; }
+.rk-row:nth-child(7), .rk-card:nth-child(7) { animation-delay: 0.210s; }
+.rk-row:nth-child(8), .rk-card:nth-child(8) { animation-delay: 0.245s; }
+.rk-row:nth-child(9), .rk-card:nth-child(9) { animation-delay: 0.280s; }
+.rk-row:nth-child(10), .rk-card:nth-child(10) { animation-delay: 0.315s; }
+.rk-row:nth-child(11), .rk-card:nth-child(11) { animation-delay: 0.350s; }
+.rk-row:nth-child(12), .rk-card:nth-child(12) { animation-delay: 0.385s; }
+.rk-row:nth-child(n + 13) { animation-delay: 0.4s; }
+.rk-fade { animation: rk-fade-in 0.2s ease-out backwards; }
+.rk-alert { animation: rk-alert-in 0.28s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+.rk-slide-up { animation: rk-up-center 0.32s cubic-bezier(0.32, 0.72, 0, 1) backwards; }
+.rk-grow { transform-origin: left center; animation: rk-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards; }
+.rk-bounce { display: flex; animation: rk-bounce 0.36s ease-out; }
+
+/* Press feedback */
+button { transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.25s ease, box-shadow 0.25s ease; }
+button:active:not(:disabled) { transform: scale(0.96); }
+.rk-card { transition: transform 0.15s ease; }
+.rk-card:active { transform: scale(0.97); }
+div[style*="cursor: pointer"] { transition: background-color 0.15s ease; }
+div[style*="cursor: pointer"]:active { background-color: rgba(120, 120, 128, 0.12); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -72,7 +72,9 @@ export const RemoveButton: React.FC<{ label: string; onClick: () => void }> = ({
 );
 
 export const EditorCard: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ background: colors.bg, borderRadius: 14, padding: 12, marginBottom: 10 }}>{children}</div>
+  <div className="rk-glass-inner" style={{ background: colors.bg, borderRadius: 16, padding: 12, marginBottom: 10 }}>
+    {children}
+  </div>
 );
 
 export const Chip: React.FC<{ label: string; onRemove: () => void }> = ({ label, onRemove }) => (

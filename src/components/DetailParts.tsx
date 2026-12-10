@@ -1,6 +1,6 @@
 import React from 'react';
 import { Order, OrderStatus } from '../types';
-import { durationDaysFor, formatDate, formatRupiah, getExpiryDate, statusColors } from '../utils';
+import { durationDaysFor, formatDate, formatRupiah, getExpiryDate, hasWarranty, statusColors } from '../utils';
 import { colors } from '../styleTokens';
 
 export async function copyText(text: string): Promise<boolean> {
@@ -80,7 +80,9 @@ export const IconButton: React.FC<{ label: string; onClick: () => void; children
 export const DetailGroup: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
   <div style={{ marginTop: 18 }}>
     <div style={{ fontSize: 13, fontWeight: 600, color: colors.subLabel, margin: '0 4px 7px 4px' }}>{title}</div>
-    <div style={{ background: colors.card, borderRadius: 14, overflow: 'hidden' }}>{children}</div>
+    <div className="rk-glass-inner" style={{ background: colors.card, borderRadius: 16, overflow: 'hidden' }}>
+      {children}
+    </div>
   </div>
 );
 
@@ -125,9 +127,21 @@ export const WarrantyCard: React.FC<{ order: Order; status: OrderStatus }> = ({ 
   const start = new Date(order.tanggal);
   const now = new Date();
 
+  if (!hasWarranty(order)) {
+    return (
+      <div className="rk-glass-inner" style={{ background: colors.card, borderRadius: 18, padding: 16, marginTop: 16 }}>
+        <div style={{ fontSize: 13, color: colors.subLabel, fontWeight: 600 }}>Garansi</div>
+        <div style={{ fontSize: 20, fontWeight: 700, color: colors.subLabel, marginTop: 4 }}>Tidak aktif</div>
+        <div style={{ fontSize: 13, color: colors.subLabel, marginTop: 2 }}>
+          {expiry ? `Masa akun s/d ${formatDate(expiry)}` : `Mulai ${formatDate(start)} · tanpa batas`}
+        </div>
+      </div>
+    );
+  }
+
   if (days === null || days === undefined || !expiry) {
     return (
-      <div style={{ background: colors.card, borderRadius: 16, padding: 16, marginTop: 16 }}>
+      <div className="rk-glass-inner" style={{ background: colors.card, borderRadius: 18, padding: 16, marginTop: 16 }}>
         <div style={{ fontSize: 13, color: colors.subLabel, fontWeight: 600 }}>Garansi</div>
         <div style={{ fontSize: 18, fontWeight: 700, color: colors.label, marginTop: 4 }}>Lifetime</div>
         <div style={{ fontSize: 13, color: colors.subLabel, marginTop: 2 }}>
@@ -143,7 +157,7 @@ export const WarrantyCard: React.FC<{ order: Order; status: OrderStatus }> = ({ 
   const headline = left < 0 ? `Lewat ${Math.abs(left)} hari` : left === 0 ? 'Berakhir hari ini' : `${left} hari lagi`;
 
   return (
-    <div style={{ background: colors.card, borderRadius: 16, padding: 16, marginTop: 16 }}>
+    <div className="rk-glass-inner" style={{ background: colors.card, borderRadius: 18, padding: 16, marginTop: 16 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
         <div>
           <div style={{ fontSize: 13, color: colors.subLabel, fontWeight: 600 }}>Garansi</div>
@@ -154,7 +168,7 @@ export const WarrantyCard: React.FC<{ order: Order; status: OrderStatus }> = ({ 
         </div>
       </div>
       <div style={{ height: 6, background: bg, borderRadius: 3, marginTop: 12, overflow: 'hidden' }}>
-        <div style={{ width: `${Math.round(elapsed * 100)}%`, height: '100%', background: fg, borderRadius: 3 }} />
+        <div className="rk-grow" style={{ width: `${Math.round(elapsed * 100)}%`, height: '100%', background: fg, borderRadius: 3 }} />
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: colors.subLabel, marginTop: 6 }}>
         <span>{formatDate(start)}</span>
@@ -186,7 +200,7 @@ export const PriceSummary: React.FC<{ jual: number; beli: number }> = ({ jual, b
     </div>
   );
   return (
-    <div style={{ background: colors.card, borderRadius: 16, marginTop: 12, display: 'flex', alignItems: 'stretch' }}>
+    <div className="rk-glass-inner" style={{ background: colors.card, borderRadius: 18, marginTop: 12, display: 'flex', alignItems: 'stretch' }}>
       {cell('Harga Jual', formatRupiah(jual), colors.label)}
       <div style={{ width: 1, background: colors.sep, margin: '10px 0' }} />
       {cell('Harga Beli', formatRupiah(beli), colors.label)}

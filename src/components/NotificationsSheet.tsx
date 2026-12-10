@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Order } from '../types';
-import { addDays, getExpiryDate, getOrderStatus } from '../utils';
+import { addDays, getExpiryDate, getOrderStatus, hasWarranty } from '../utils';
 import { colors } from '../styleTokens';
 import Sheet from './Sheet';
 
@@ -18,7 +18,7 @@ export function buildNotifications(orders: Order[]): NotificationItem[] {
   const list: NotificationItem[] = [];
   orders.forEach((o) => {
     const status = getOrderStatus(o, today);
-    if (status !== 'soon' && status !== 'expired') return;
+    if ((status !== 'soon' && status !== 'expired') || !hasWarranty(o)) return;
     const expiry = getExpiryDate(o);
     const diffDays = expiry ? Math.ceil((expiry.getTime() - today.getTime()) / (1000 * 60 * 60 * 24)) : 0;
     if (status === 'expired') {

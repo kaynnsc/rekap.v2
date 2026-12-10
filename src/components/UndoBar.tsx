@@ -25,6 +25,7 @@ export const UndoBar: React.FC<UndoBarProps> = ({ message, onUndo, onDone, durat
   return (
     <div
       role="status"
+      className="rk-slide-up rk-glass-dark"
       aria-live="polite"
       style={{
         position: 'fixed',

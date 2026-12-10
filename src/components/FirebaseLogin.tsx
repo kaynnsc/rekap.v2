@@ -68,7 +68,7 @@ export const FirebaseLogin: React.FC = () => {
         boxSizing: 'border-box',
       }}
     >
-      <div style={{ width: '100%', maxWidth: 360 }}>
+      <div className="rk-rise" style={{ width: '100%', maxWidth: 360 }}>
         <div
           style={{
             width: 56,

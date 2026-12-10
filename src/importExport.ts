@@ -1,6 +1,6 @@
 import * as XLSX from 'xlsx';
 import { AppSettings, Order } from './types';
-import { formatDate } from './utils';
+import { formatDate, hasWarranty } from './utils';
 
 const COLUMNS = [
   'Tanggal Order',
@@ -18,6 +18,7 @@ const COLUMNS = [
   'Harga Beli',
   'Keuntungan',
   'Catatan',
+  'Garansi',
 ] as const;
 
 export async function exportOrdersToXlsx(orders: Order[]): Promise<void> {
@@ -37,6 +38,7 @@ export async function exportOrdersToXlsx(orders: Order[]): Promise<void> {
     'Harga Beli': o.hargaBeli,
     Keuntungan: o.hargaJual - o.hargaBeli,
     Catatan: o.catatan,
+    Garansi: hasWarranty(o) ? 'Aktif' : 'Tidak',
   }));
   const worksheet = XLSX.utils.json_to_sheet(rows, { header: COLUMNS as unknown as string[] });
   const workbook = XLSX.utils.book_new();
@@ -98,7 +100,7 @@ export async function parseImportFile(file: File, currentSettings: AppSettings):
   const settings: AppSettings = {
     kode: [...currentSettings.kode],
     aplikasi: [...currentSettings.aplikasi],
-    plan: currentSettings.plan.map((p) => ({ name: p.name, subs: [...p.subs] })),
+    plan: currentSettings.plan.map((p) => ({ ...p, subs: [...p.subs] })),
     durasi: currentSettings.durasi.map((d) => ({ ...d })),
     firsthand: currentSettings.firsthand.map((f) => ({ name: f.name, admins: f.admins.map((a) => ({ ...a })) })),
     adminPassword: currentSettings.adminPassword,
@@ -127,9 +129,11 @@ export async function parseImportFile(file: File, currentSettings: AppSettings):
       growList(settings.kode, kode);
       growList(settings.aplikasi, aplikasi);
       if (planName) {
-        let p = settings.plan.find((x) => x.name === planName);
+        let p =
+          settings.plan.find((x) => x.name === planName && (x.app || '') === aplikasi) ||
+          settings.plan.find((x) => x.name === planName && !x.app);
         if (!p) {
-          p = { name: planName, subs: [] };
+          p = aplikasi ? { name: planName, subs: [], app: aplikasi } : { name: planName, subs: [] };
           settings.plan.push(p);
         }
         if (planSub && !p.subs.includes(planSub)) p.subs.push(planSub);
@@ -169,7 +173,7 @@ export async function parseImportFile(file: File, currentSettings: AppSettings):
         tanggal: parseIndoDate(row['Tanggal Order']),
         hargaJual,
         hargaBeli,
-        delivered: true,
+        warranty: !/^(tidak|tidak aktif|no|false|0|-)$/i.test(String(row['Garansi'] ?? '').trim()),
         akun: String(row['Data Akun'] ?? '').trim(),
         akunPassword: String(row['Password'] ?? '').trim(),
         firsthand: fhName,

@@ -1,8 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { AppSettings, Order } from '../types';
-import { durationDaysFor, formatRupiah, genId } from '../utils';
+import { durationDaysFor, formatRupiah, genId, plansForApp } from '../utils';
 import { colors } from '../styleTokens';
-import { Group, SectionLabel } from './shared';
+import { Group, SectionLabel, Switch } from './shared';
 import TopBar from './TopBar';
 import PickerSheet from './PickerSheet';
 import DurationPickerSheet from './DurationPickerSheet';
@@ -25,8 +25,10 @@ export const AddOrderScreen: React.FC<AddOrderScreenProps> = ({ settings, initia
   const [keterangan, setKeterangan] = useState(init?.keterangan ?? '');
   const [kode, setKode] = useState(init?.kode ?? (settings.kode[0] || 'Netflix'));
   const [aplikasi, setAplikasi] = useState(init?.aplikasi ?? (settings.aplikasi[0] || ''));
-  const [plan, setPlan] = useState(init?.plan ?? (settings.plan[0]?.name || ''));
-  const [planSub, setPlanSub] = useState(init?.planSub ?? (settings.plan[0]?.subs[0] || ''));
+  const startPlans = plansForApp(settings.plan, init?.aplikasi ?? (settings.aplikasi[0] || ''));
+  const [plan, setPlan] = useState(init?.plan ?? (startPlans[0]?.name || ''));
+  const [planSub, setPlanSub] = useState(init?.planSub ?? (startPlans[0]?.subs[0] || ''));
+  const [warranty, setWarranty] = useState(init ? init.warranty !== false : true);
   const firstDur = settings.durasi[0];
   const [durasi, setDurasi] = useState(init?.durasi ?? (firstDur?.name || '1 Bulan'));
   const [durasiDays, setDurasiDays] = useState<number | null>(
@@ -45,12 +47,13 @@ export const AddOrderScreen: React.FC<AddOrderScreenProps> = ({ settings, initia
 
   const gain = (Number(hargaJual) || 0) - (Number(hargaBeli) || 0);
   const confirm = useConfirm();
-  const currentPlan = settings.plan.find((p) => p.name === plan);
+  const appPlans = plansForApp(settings.plan, aplikasi);
+  const currentPlan = appPlans.find((p) => p.name === plan);
   const currentFh = settings.firsthand.find((f) => f.name === firsthand);
   const currentAdmin = currentFh?.admins.find((a) => a.name === fhAdmin);
 
   // Snapshot of every field, to tell whether Cancel would throw away changes.
-  const snap = JSON.stringify([customer, keterangan, kode, aplikasi, plan, planSub, durasi, durasiDays, tanggal, akun, secret, firsthand, fhAdmin, hargaJual, hargaBeli, catatan]);
+  const snap = JSON.stringify([customer, keterangan, kode, aplikasi, plan, planSub, durasi, durasiDays, tanggal, akun, secret, firsthand, fhAdmin, hargaJual, hargaBeli, catatan, warranty]);
   const initialSnap = useRef<string | null>(null);
   if (initialSnap.current === null) initialSnap.current = snap;
 
@@ -70,7 +73,20 @@ export const AddOrderScreen: React.FC<AddOrderScreenProps> = ({ settings, initia
 
   function selectPlan(name: string) {
     setPlan(name);
-    setPlanSub(settings.plan.find((p) => p.name === name)?.subs[0] || '');
+    setPlanSub(appPlans.find((p) => p.name === name)?.subs[0] || '');
+  }
+
+  // Each Aplikasi has its own plans; switching keeps the plan only if the new Aplikasi offers it.
+  function selectAplikasi(name: string) {
+    setAplikasi(name);
+    const list = plansForApp(settings.plan, name);
+    const same = list.find((p) => p.name === plan);
+    if (!same) {
+      setPlan(list[0]?.name || '');
+      setPlanSub(list[0]?.subs[0] || '');
+    } else if (!same.subs.includes(planSub)) {
+      setPlanSub(same.subs[0] || '');
+    }
   }
 
   function selectFh(name: string) {
@@ -96,7 +112,7 @@ export const AddOrderScreen: React.FC<AddOrderScreenProps> = ({ settings, initia
       tanggal: fromDateInput(tanggal),
       hargaJual: Number(hargaJual) || 0,
       hargaBeli: Number(hargaBeli) || 0,
-      delivered: init?.delivered ?? false,
+      warranty,
       akun: akun.trim(),
       akunPassword: secret,
       firsthand,
@@ -158,6 +174,13 @@ export const AddOrderScreen: React.FC<AddOrderScreenProps> = ({ settings, initia
             <span style={{ fontSize: 15, color: colors.subLabel }}>
               {durasi} {durasiDays === null ? '· tanpa batas' : `· ${durasiDays} hari`} ›
             </span>
+          </div>
+          <div style={fieldRowStyle}>
+            <span style={{ fontSize: 15, fontWeight: 500, color: colors.label }}>Garansi</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span style={{ fontSize: 14, color: colors.subLabel }}>{warranty ? 'Aktif' : 'Tidak aktif'}</span>
+              <Switch on={warranty} label="Garansi aktif" onClick={() => setWarranty((v) => !v)} />
+            </div>
           </div>
           <div style={{ ...fieldRowStyle, borderBottom: 'none' }}>
             <span style={{ fontSize: 15, fontWeight: 500, color: colors.label }}>Keterangan</span>
@@ -249,13 +272,13 @@ export const AddOrderScreen: React.FC<AddOrderScreenProps> = ({ settings, initia
         title="Select Aplikasi"
         options={settings.aplikasi.map((v) => ({ value: v }))}
         selected={aplikasi}
-        onSelect={setAplikasi}
+        onSelect={selectAplikasi}
         onClose={() => setPicker(null)}
       />
       <PickerSheet
         open={picker === 'plan'}
         title="Select Plan"
-        options={settings.plan.map((p) => ({ value: p.name, sub: p.subs.length ? p.subs.join(', ') : undefined }))}
+        options={appPlans.map((p) => ({ value: p.name, sub: p.subs.length ? p.subs.join(', ') : undefined }))}
         selected={plan}
         onSelect={selectPlan}
         onClose={() => setPicker(null)}

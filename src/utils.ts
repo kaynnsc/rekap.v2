@@ -1,4 +1,4 @@
-import { DURATION_DAYS, DurationOption, Order, OrderStatus } from './types';
+import { DURATION_DAYS, DurationOption, Order, OrderStatus, PlanOption } from './types';
 
 let durationTable: Record<string, number | null> = { ...DURATION_DAYS };
 
@@ -62,4 +62,16 @@ export function statusColors(status: OrderStatus): { fg: string; bg: string } {
 
 export function genId(): string {
   return 'o_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+}
+
+/** Warranty is on unless it was switched off for this order. */
+export function hasWarranty(o: Order): boolean {
+  return o.warranty !== false;
+}
+
+/** Plans offered for an Aplikasi: its own plans first, then the shared ones it doesn't override. */
+export function plansForApp(plans: PlanOption[], app: string): PlanOption[] {
+  const own = plans.filter((p) => p.app && p.app === app);
+  const shared = plans.filter((p) => !p.app && !own.some((o) => o.name === p.name));
+  return [...own, ...shared];
 }

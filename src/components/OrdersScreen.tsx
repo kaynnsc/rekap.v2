@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AppSettings, Order, OrderStatus } from '../types';
-import { formatRupiah, getOrderStatus } from '../utils';
+import { formatRupiah, getOrderStatus, hasWarranty } from '../utils';
 import { colors } from '../styleTokens';
 import { EMPTY_EXTRA_FILTER, ExtraFilter, countExtraFilters } from '../filterTypes';
 import TopBar from './TopBar';
@@ -95,7 +95,7 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
         if (extraFilter.planSub && o.planSub !== extraFilter.planSub) return false;
         if (extraFilter.firsthand && o.firsthand !== extraFilter.firsthand) return false;
         if (extraFilter.fhAdmin && o.fhAdmin !== extraFilter.fhAdmin) return false;
-        if (extraFilter.delivered !== null && o.delivered !== extraFilter.delivered) return false;
+        if (extraFilter.warranty !== null && hasWarranty(o) !== extraFilter.warranty) return false;
         return true;
       });
     return sortOrders(matched, sortKey);
@@ -116,7 +116,7 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
   if (extraFilter.planSub) chipEntries.push({ key: 'planSub', text: `Sub: ${extraFilter.planSub}` });
   if (extraFilter.firsthand) chipEntries.push({ key: 'firsthand', text: `FH: ${extraFilter.firsthand}` });
   if (extraFilter.fhAdmin) chipEntries.push({ key: 'fhAdmin', text: `Admin: ${extraFilter.fhAdmin}` });
-  if (extraFilter.delivered !== null) chipEntries.push({ key: 'delivered', text: extraFilter.delivered ? 'Delivered' : 'Pending' });
+  if (extraFilter.warranty !== null) chipEntries.push({ key: 'warranty', text: extraFilter.warranty ? 'Garansi aktif' : 'Tanpa garansi' });
 
   return (
     <div>
@@ -155,21 +155,41 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
           </>
         }
       >
-        <div style={{ display: 'flex', background: 'rgba(118,118,128,0.12)', borderRadius: 9, padding: 2, marginTop: 10 }}>
+        <div
+          className="rk-glass"
+          style={{ position: 'relative', display: 'flex', background: 'rgba(118,118,128,0.12)', borderRadius: 12, padding: 3, marginTop: 10 }}
+        >
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              top: 3,
+              bottom: 3,
+              left: `calc(3px + ${Math.max(0, SEGMENTS.findIndex((s) => s.key === statusFilter))} * (100% - 6px) / ${SEGMENTS.length})`,
+              width: `calc((100% - 6px) / ${SEGMENTS.length})`,
+              background: 'rgba(255, 255, 255, 0.92)',
+              borderRadius: 9,
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,1), 0 2px 8px rgba(30,45,90,0.14)',
+              transition: 'left 0.32s cubic-bezier(0.32, 0.72, 0, 1)',
+            }}
+          />
           {SEGMENTS.map((seg) => (
             <button
               key={seg.key}
+              aria-pressed={statusFilter === seg.key}
               onClick={() => onStatusFilterChange(seg.key)}
               style={{
+                position: 'relative',
+                zIndex: 1,
                 flex: 1,
                 border: 'none',
-                background: statusFilter === seg.key ? '#fff' : 'transparent',
-                boxShadow: statusFilter === seg.key ? '0 1px 2px rgba(0,0,0,0.15)' : 'none',
-                padding: '6px 4px',
+                background: 'transparent',
+                padding: '7px 4px',
                 fontSize: 13,
-                fontWeight: 500,
+                fontWeight: statusFilter === seg.key ? 600 : 500,
+                fontFamily: 'inherit',
                 color: colors.label,
-                borderRadius: 7,
+                borderRadius: 9,
                 cursor: 'pointer',
               }}
             >
@@ -181,12 +201,13 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
 
       <div style={{ padding: '0 18px 100px 18px' }}>
         <div
+          className="rk-glass"
           style={{
             display: 'flex',
             alignItems: 'center',
             gap: 6,
             background: 'rgba(118,118,128,0.12)',
-            borderRadius: 10,
+            borderRadius: 14,
             padding: '8px 10px',
             margin: '10px 0 14px 0',
           }}
@@ -290,7 +311,7 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
           </div>
         )}
 
-        <div style={{ background: colors.card, borderRadius: 14, overflow: 'hidden' }}>
+        <div className="rk-glass" style={{ background: colors.card, borderRadius: 18, overflow: 'hidden' }}>
           {filtered.length === 0 ? (
             <div style={{ padding: '30px 10px', textAlign: 'center', color: colors.subLabel, fontSize: 14 }}>
               Tidak ada order

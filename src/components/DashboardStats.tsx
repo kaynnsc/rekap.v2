@@ -37,7 +37,7 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({ orders, today, s
   return (
     <>
       <SectionLabel>Ringkasan</SectionLabel>
-      <div style={{ display: 'flex', gap: 10, overflowX: 'auto', padding: '0 0 4px 0', margin: '0 -18px', paddingLeft: 18 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 10 }}>
         <StatCard
           icon={
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={colors.blue} strokeWidth="2">
@@ -87,7 +87,7 @@ export const DashboardStats: React.FC<DashboardStatsProps> = ({ orders, today, s
         />
       </div>
 
-      <div style={{ background: colors.card, borderRadius: 16, padding: '16px 10px 10px 4px', marginTop: 12 }}>
+      <div className="rk-glass" style={{ background: colors.card, borderRadius: 20, padding: '16px 10px 10px 4px', marginTop: 10 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: colors.subLabel, marginBottom: 6, marginLeft: 10 }}>
           Keuntungan — 6 bulan terakhir
         </div>

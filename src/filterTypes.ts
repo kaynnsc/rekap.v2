@@ -4,7 +4,7 @@ export interface ExtraFilter {
   planSub: string | null; // only used together with plan
   firsthand: string | null;
   fhAdmin: string | null; // only used together with firsthand
-  delivered: boolean | null;
+  warranty: boolean | null; // true = garansi aktif, false = tanpa garansi
 }
 
 export const EMPTY_EXTRA_FILTER: ExtraFilter = {
@@ -13,7 +13,7 @@ export const EMPTY_EXTRA_FILTER: ExtraFilter = {
   planSub: null,
   firsthand: null,
   fhAdmin: null,
-  delivered: null,
+  warranty: null,
 };
 
 export function countExtraFilters(f: ExtraFilter): number {
@@ -23,6 +23,6 @@ export function countExtraFilters(f: ExtraFilter): number {
   if (f.planSub) n++;
   if (f.firsthand) n++;
   if (f.fhAdmin) n++;
-  if (f.delivered !== null) n++;
+  if (f.warranty !== null) n++;
   return n;
 }

@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { Order, OrderStatus } from '../types';
-import { formatDate, formatRupiah, getExpiryDate, getOrderStatus, statusColors, statusLabel } from '../utils';
+import { formatDate, formatRupiah, getExpiryDate, getOrderStatus, hasWarranty, statusColors, statusLabel } from '../utils';
 import { colors } from '../styleTokens';
 import { Group, Pill, SectionLabel } from './shared';
 import TopBar from './TopBar';
@@ -45,7 +45,8 @@ export const Dashboard: React.FC<DashboardProps> = ({
     [orders],
   );
 
-  const remList = [...soonList, ...expiredList];
+  // Orders sold without warranty don't need warranty reminders.
+  const remList = [...soonList, ...expiredList].filter(hasWarranty);
 
   return (
     <div>
@@ -107,6 +108,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               return (
                 <div
                   key={o.id}
+                  className="rk-row"
                   onClick={() => onOpenOrder(o.id)}
                   style={{
                     display: 'flex',
@@ -150,6 +152,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               return (
                 <div
                   key={o.id}
+                  className="rk-row"
                   onClick={() => onOpenOrder(o.id)}
                   style={{
                     display: 'flex',

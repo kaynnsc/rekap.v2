@@ -209,6 +209,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       <PlanEditorSheet
         open={openSheet === 'plan'}
         plans={settings.plan}
+        apps={settings.aplikasi}
         onChange={(plans) => onUpdateSettings({ ...settings, plan: plans })}
         onClose={() => setOpenSheet(null)}
       />

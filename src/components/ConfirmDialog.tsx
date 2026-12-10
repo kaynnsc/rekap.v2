@@ -65,6 +65,7 @@ export const ConfirmProvider: React.FC<{ children: React.ReactNode }> = ({ child
       {opts && (
         <div
           role="presentation"
+          className="rk-fade"
           onClick={(e) => {
             if (e.target === e.currentTarget) close(false);
           }}
@@ -82,6 +83,7 @@ export const ConfirmProvider: React.FC<{ children: React.ReactNode }> = ({ child
         >
           <div
             role="alertdialog"
+            className="rk-alert rk-glass-sheet"
             aria-modal="true"
             aria-labelledby="confirm-title"
             style={{

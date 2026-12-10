@@ -24,6 +24,7 @@ export const Toast: React.FC<ToastProps> = ({ message, onDone }) => {
 
   return (
     <div
+      className="rk-glass-dark"
       style={{
         position: 'fixed',
         bottom: 96,
@@ -68,7 +69,9 @@ export const Pill: React.FC<{ label: string; fg: string; bg: string }> = ({ labe
 );
 
 export const Group: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div style={{ background: colors.card, borderRadius: 14, overflow: 'hidden' }}>{children}</div>
+  <div className="rk-glass" style={{ background: colors.card, borderRadius: 18, overflow: 'hidden' }}>
+    {children}
+  </div>
 );
 
 export const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -82,4 +85,40 @@ export const SectionLabel: React.FC<{ children: React.ReactNode }> = ({ children
   >
     {children}
   </div>
+);
+
+/** iOS switch. */
+export const Switch: React.FC<{ on: boolean; onClick: () => void; label: string }> = ({ on, onClick, label }) => (
+  <button
+    type="button"
+    role="switch"
+    aria-checked={on}
+    aria-label={label}
+    onClick={onClick}
+    style={{
+      width: 51,
+      height: 31,
+      borderRadius: 16,
+      border: 'none',
+      padding: 0,
+      background: on ? '#34C759' : 'rgba(120,120,128,0.24)',
+      position: 'relative',
+      cursor: 'pointer',
+      flexShrink: 0,
+    }}
+  >
+    <span
+      style={{
+        position: 'absolute',
+        top: 2,
+        left: on ? 22 : 2,
+        width: 27,
+        height: 27,
+        borderRadius: '50%',
+        background: '#fff',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.2)',
+        transition: 'left 0.25s cubic-bezier(0.32, 0.72, 0, 1)',
+      }}
+    />
+  </button>
 );

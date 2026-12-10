@@ -11,6 +11,7 @@ export interface FirstHand {
 export interface PlanOption {
   name: string;
   subs: string[]; // sub categories, e.g. Premium -> Sharing / Private
+  app?: string; // the Aplikasi this plan belongs to; empty = shown for every Aplikasi
 }
 
 export interface DurationOption {
@@ -31,7 +32,8 @@ export interface Order {
   tanggal: string; // order date, ISO string
   hargaJual: number; // sell price
   hargaBeli: number; // cost price
-  delivered: boolean;
+  delivered?: boolean; // old field, no longer shown
+  warranty?: boolean; // false = sold without warranty; missing = warranty active
   akun: string; // account data (email/username)
   akunPassword: string;
   firsthand: string; // supplier name

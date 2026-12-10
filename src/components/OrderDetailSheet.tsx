@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Order } from '../types';
-import { formatDate, getOrderStatus, statusColors, statusLabel } from '../utils';
+import { formatDate, getOrderStatus, hasWarranty, statusColors, statusLabel } from '../utils';
 import { avatarColorFor, colors } from '../styleTokens';
 import Sheet from './Sheet';
 import { Pill } from './shared';
@@ -20,7 +20,7 @@ interface OrderDetailSheetProps {
   order: Order | null;
   onClose: () => void;
   onEdit: (id: string) => void;
-  onToggleDelivered: (id: string, delivered: boolean) => void;
+  onToggleWarranty: (id: string, warranty: boolean) => void;
   onDelete: (id: string) => void;
   onToast: (msg: string) => void;
 }
@@ -66,7 +66,7 @@ export const OrderDetailSheet: React.FC<OrderDetailSheetProps> = ({
   order,
   onClose,
   onEdit,
-  onToggleDelivered,
+  onToggleWarranty,
   onDelete,
   onToast,
 }) => {
@@ -189,12 +189,12 @@ export const OrderDetailSheet: React.FC<OrderDetailSheetProps> = ({
         <DetailRow label="Kode">{order.kode || '—'}</DetailRow>
         <DetailRow label="Aplikasi">{order.aplikasi || '—'}</DetailRow>
         <DetailRow label="Plan">{planText}</DetailRow>
-        <DetailRow label="Delivered" last>
-          <span style={{ fontSize: 13, color: colors.subLabel }}>{order.delivered ? 'Sudah dikirim' : 'Belum'}</span>
+        <DetailRow label="Garansi" last>
+          <span style={{ fontSize: 13, color: colors.subLabel }}>{hasWarranty(order) ? 'Aktif' : 'Tidak aktif'}</span>
           <Toggle
-            on={order.delivered}
-            label="Delivered"
-            onClick={() => onToggleDelivered(order.id, !order.delivered)}
+            on={hasWarranty(order)}
+            label="Garansi aktif"
+            onClick={() => onToggleWarranty(order.id, !hasWarranty(order))}
           />
         </DetailRow>
       </DetailGroup>

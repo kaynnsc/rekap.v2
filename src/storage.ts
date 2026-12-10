@@ -58,7 +58,11 @@ function normalizePlans(raw: unknown): PlanOption[] {
     .map((p: any) =>
       typeof p === 'string'
         ? { name: p, subs: [] }
-        : { name: String(p?.name ?? ''), subs: Array.isArray(p?.subs) ? p.subs.map(String) : [] },
+        : {
+            name: String(p?.name ?? ''),
+            subs: Array.isArray(p?.subs) ? p.subs.map(String) : [],
+            app: typeof p?.app === 'string' && p.app ? p.app : undefined,
+          },
     )
     .filter((p) => p.name);
 }

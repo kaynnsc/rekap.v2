@@ -62,7 +62,9 @@ export const FilterSheet: React.FC<FilterSheetProps> = ({ open, onClose, setting
     );
   }
 
-  const selectedPlan = settings.plan.find((p) => p.name === value.plan);
+  // The same plan name can exist for several Aplikasi; filter by name and offer all of its subs.
+  const planNames = Array.from(new Set(settings.plan.map((p) => p.name)));
+  const planSubs = Array.from(new Set(settings.plan.filter((p) => p.name === value.plan).flatMap((p) => p.subs)));
   const selectedFh = settings.firsthand.find((f) => f.name === value.firsthand);
 
   return (
@@ -72,19 +74,19 @@ export const FilterSheet: React.FC<FilterSheetProps> = ({ open, onClose, setting
         Pilih kriteria tambahan untuk daftar order.
       </div>
       {renderGroup('Kode', 'kode', settings.kode)}
-      {renderGroup('Plan', 'plan', settings.plan.map((p) => p.name))}
-      {selectedPlan && selectedPlan.subs.length > 0 && renderGroup(`Sub Plan · ${selectedPlan.name}`, 'planSub', selectedPlan.subs, true)}
+      {renderGroup('Plan', 'plan', planNames)}
+      {value.plan && planSubs.length > 0 && renderGroup(`Sub Plan · ${value.plan}`, 'planSub', planSubs, true)}
       {renderGroup('First Hand', 'firsthand', settings.firsthand.map((f) => f.name))}
       {selectedFh && selectedFh.admins.length > 0 &&
         renderGroup(`Admin · ${selectedFh.name}`, 'fhAdmin', selectedFh.admins.map((a) => a.name), true)}
       <div style={{ marginBottom: 8 }}>
-        <div style={{ fontSize: 13, fontWeight: 600, color: colors.subLabel, marginBottom: 8 }}>Status pengiriman</div>
+        <div style={{ fontSize: 13, fontWeight: 600, color: colors.subLabel, marginBottom: 8 }}>Garansi</div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <div style={chipStyle(value.delivered === true)} onClick={() => toggle('delivered', true)}>
-            Delivered
+          <div role="button" aria-pressed={value.warranty === true} style={chipStyle(value.warranty === true)} onClick={() => toggle('warranty', true)}>
+            Aktif
           </div>
-          <div style={chipStyle(value.delivered === false)} onClick={() => toggle('delivered', false)}>
-            Pending
+          <div role="button" aria-pressed={value.warranty === false} style={chipStyle(value.warranty === false)} onClick={() => toggle('warranty', false)}>
+            Tidak aktif
           </div>
         </div>
       </div>
